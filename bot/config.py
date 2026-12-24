@@ -9,7 +9,7 @@ load_dotenv()
 class Config:
     bot_token: str
     admin_ids: set[int]
-    db_path: str
+    database_url: str
 
 
 def load_config() -> Config:
@@ -25,8 +25,11 @@ def load_config() -> Config:
             if item.isdigit():
                 admin_ids.add(int(item))
 
-    db_path = os.getenv("DB_PATH", "anime_bot.db").strip() or "anime_bot.db"
-    return Config(bot_token=bot_token, admin_ids=admin_ids, db_path=db_path)
+    database_url = os.getenv("DATABASE_URL", "").strip()
+    if not database_url:
+        raise ValueError("DATABASE_URL muhit o‘zgaruvchisida topilmadi!")
+
+    return Config(bot_token=bot_token, admin_ids=admin_ids, database_url=database_url)
 
 
 config = load_config()

@@ -1,4 +1,4 @@
-import sqlite3
+import asyncpg
 
 from aiogram import F, Router
 from aiogram.filters import Command
@@ -327,7 +327,7 @@ async def st_add_season_title(message: Message, state: FSMContext, db: Database)
             season_number=data["season_number"],
             title=message.text.strip(),
         )
-    except sqlite3.IntegrityError:
+    except asyncpg.UniqueViolationError:
         await message.answer("⚠️ Bu raqamli fasl allaqachon mavjud. Boshqa raqam kiriting.")
         await state.set_state(AdminAddSeason.season_number)
         return
@@ -510,7 +510,7 @@ async def _save_new_episode(
             watch_url=data.get("watch_url"),
             telegram_file_id=telegram_file_id,
         )
-    except sqlite3.IntegrityError:
+    except asyncpg.UniqueViolationError:
         err = "⚠️ Bu raqamli qism ushbu faslda allaqachon mavjud."
         if isinstance(target, CallbackQuery):
             await render_message(target, err, reply_markup=admin_main_kb())
@@ -567,7 +567,7 @@ async def cb_admin_skip(callback: CallbackQuery, state: FSMContext, db: Database
                 f"✅ {data['season_number']}-fasl muvaffaqiyatli qo‘shildi!",
                 reply_markup=admin_main_kb(),
             )
-        except sqlite3.IntegrityError:
+        except asyncpg.UniqueViolationError:
             await state.clear()
             await render_message(
                 callback,
@@ -699,7 +699,7 @@ async def st_admin_edit_value(message: Message, state: FSMContext, db: Database)
             await db.update_season_field(entity_id, field, value)
         elif entity == "e":
             await db.update_episode_field(entity_id, field, value)
-    except sqlite3.IntegrityError:
+    except asyncpg.UniqueViolationError:
         await message.answer("⚠️ Bu raqam allaqachon band. Boshqa qiymat kiriting.")
         return
 

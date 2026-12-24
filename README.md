@@ -1,6 +1,6 @@
-# O‘zbekcha Anime Telegram Bot (aiogram 3 + SQLite)
+# O‘zbekcha Anime Telegram Bot (aiogram 3 + PostgreSQL)
 
-Python 3.11+, `aiogram 3` va `SQLite` (`aiosqlite`) yordamida yaratilgan, to‘liq o‘zbek tilidagi tugmali anime katalog va tomosha boti.
+Python 3.11+, `aiogram 3` va `PostgreSQL` (`asyncpg`) yordamida yaratilgan, to‘liq o‘zbek tilidagi tugmali anime katalog va tomosha boti.
 
 ## Asosiy imkoniyatlar
 
@@ -36,6 +36,7 @@ Python 3.11+, `aiogram 3` va `SQLite` (`aiosqlite`) yordamida yaratilgan, to‘l
    ```
    - `BOT_TOKEN` — `@BotFather` orqali olingan token.
    - `ADMIN_IDS` — o‘zingizning Telegram ID raqamingiz (uni `@userinfobot` orqali bilishingiz mumkin).
+   - `DATABASE_URL` — PostgreSQL ulanish manzili. `.env.example` ichida sirli qiymat yo‘q; `.env` Git tomonidan e’tiborsiz qoldiriladi.
 
 ## 2. Botni ishga tushirish
 
@@ -43,7 +44,7 @@ Python 3.11+, `aiogram 3` va `SQLite` (`aiosqlite`) yordamida yaratilgan, to‘l
 python main.py
 ```
 
-Ishga tushgach, `anime_bot.db` fayli avtomatik yaratiladi.
+Ishga tushirish uchun PostgreSQL serveri mavjud bo‘lishi va `DATABASE_URL` muhit o‘zgaruvchisi sozlanishi kerak.
 
 ## 3. Render’da ishga tushirish
 
@@ -53,9 +54,9 @@ Bot Telegram polling’dan foydalangani uchun Render’da **Background Worker** 
 
 - Build command: `pip install -r requirements.txt`
 - Start command: `python main.py`
-- Environment variables: `BOT_TOKEN` (BotFather tokeni) va `ADMIN_IDS` (Telegram ID’lar, vergul bilan ajratiladi)
+- Environment variables: `BOT_TOKEN` (BotFather tokeni), `ADMIN_IDS` (Telegram ID’lar, vergul bilan ajratiladi) va `DATABASE_URL` (Render PostgreSQL ulanish manzili)
 
-SQLite bazasi standart holatda lokal `anime_bot.db` fayliga yoziladi. Render doimiy disk ulanmagan bo‘lsa, qayta deploy yoki instance almashtirilganda bu fayl saqlanmasligi mumkin.
+Render PostgreSQL bazasini yarating va uning `DATABASE_URL` qiymatini service Environment sozlamasiga kiriting. Bot PostgreSQL’ga ulanganidan so‘ng ma’lumotlar qayta deploy qilinganda ham saqlanadi.
 
 ## 4. Katalogga birinchi animeni qo‘shish tartibi
 
